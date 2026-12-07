@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, Heart, Loader2, Trash2 } from "lucide-react";
 import ProductCard from "../components/common/ProductCard";
@@ -5,6 +6,18 @@ import { useStore } from "../context/StoreContext";
 
 export default function Wishlist() {
   const { wishlist, wishlistLoading, clearUserWishlist } = useStore();
+  const [confirmClear, setConfirmClear] = useState(false);
+  const [clearing, setClearing] = useState(false);
+
+  const handleClear = async () => {
+    try {
+      setClearing(true);
+      await clearUserWishlist();
+    } finally {
+      setClearing(false);
+      setConfirmClear(false);
+    }
+  };
 
   if (wishlistLoading) {
     return (
@@ -27,14 +40,49 @@ export default function Wishlist() {
         </div>
 
         {wishlist.length > 0 && (
-          <button
-            type="button"
-            onClick={clearUserWishlist}
-            className="inline-flex items-center gap-2 rounded-xl border border-rose-400/35 px-4 py-2 text-xs font-semibold text-rose-600 transition hover:bg-rose-500/10 dark:text-rose-300"
-          >
-            <Trash2 size={14} />
-            <span>Clear Wishlist</span>
-          </button>
+          <div className="flex flex-wrap items-center gap-3">
+            <Link
+              to="/shop"
+              className="inline-flex items-center gap-2 rounded-xl border border-[#CFE3D8] px-4 py-2 text-xs font-semibold text-[#187A63] transition hover:bg-[#E9F5EF] dark:border-[#E9F5EF]/10 dark:text-[#D6A85C] dark:hover:bg-[#123C35]"
+            >
+              <span>Continue Shopping</span>
+              <ArrowRight size={14} />
+            </Link>
+
+            {!confirmClear ? (
+              <button
+                type="button"
+                onClick={() => setConfirmClear(true)}
+                className="inline-flex items-center gap-2 rounded-xl border border-rose-400/35 px-4 py-2 text-xs font-semibold text-rose-600 transition hover:bg-rose-500/10 dark:text-rose-300"
+              >
+                <Trash2 size={14} />
+                <span>Clear Wishlist</span>
+              </button>
+            ) : (
+              <div className="flex items-center gap-2 rounded-xl border border-rose-400/35 px-3 py-2">
+                <span className="text-xs font-semibold text-rose-600 dark:text-rose-300">
+                  Are you sure?
+                </span>
+                <button
+                  type="button"
+                  onClick={handleClear}
+                  disabled={clearing}
+                  className="inline-flex items-center gap-1 rounded-lg bg-rose-600 px-3 py-1 text-xs font-semibold text-white transition hover:bg-rose-700 disabled:opacity-60"
+                >
+                  {clearing && <Loader2 size={12} className="animate-spin" />}
+                  <span>Yes, clear</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setConfirmClear(false)}
+                  disabled={clearing}
+                  className="rounded-lg px-3 py-1 text-xs font-semibold text-[#4C695E] transition hover:bg-[#E9F5EF] dark:text-[#A4BDB2] dark:hover:bg-[#123C35]"
+                >
+                  Cancel
+                </button>
+              </div>
+            )}
+          </div>
         )}
       </div>
 
@@ -67,5 +115,3 @@ export default function Wishlist() {
     </div>
   );
 }
-
-// ////////////
