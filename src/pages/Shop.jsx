@@ -125,19 +125,20 @@ export default function Shop() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
       {/* Header & Controls */}
-      <div className="mb-8 flex flex-col gap-4 rounded-3xl border border-[#CFE3D8] bg-white p-6 shadow-sm dark:border-[#E9F5EF]/10 dark:bg-[#1A2924]">
-        <div className="flex flex-wrap items-center justify-between gap-4">
-          <div>
-            <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#187A63] dark:text-[#D6A85C]">
-              Store Catalog
-            </p>
-            <h1 className="mt-1 text-3xl font-extrabold text-[#123C35] dark:text-[#E9F5EF]">
-              All Products
-            </h1>
-          </div>
-          <span className="rounded-xl bg-[#E9F5EF] px-3.5 py-1.5 text-xs font-bold text-[#123C35] dark:bg-[#123C35] dark:text-[#D6A85C]">
-            {filteredProducts.length} {filteredProducts.length === 1 ? "Product" : "Products"}
-          </span>
+      <div className="mb-10 flex flex-col gap-6 rounded-[32px] border border-[#CFE3D8] bg-white p-8 shadow-lg shadow-[#123C35]/5 transition-all duration-300 dark:border-[#E9F5EF]/10 dark:bg-[#1A2924] md:p-10">
+        <div className="flex flex-wrap items-center justify-between gap-5">
+  <div>
+    <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#187A63] dark:text-[#D6A85C]">
+      Store Catalog
+    </p>
+
+    <h1 className="mt-1 text-4xl font-extrabold tracking-tight text-[#123C35] dark:text-[#E9F5EF]">
+      All Products
+    </h1>
+  </div>
+          <span className="rounded-2xl border border-[#CFE3D8] bg-[#F3F8F5] px-5 py-2.5 text-sm font-bold text-[#123C35] shadow-sm transition-all duration-300 hover:shadow-md dark:border-[#D6A85C]/20 dark:bg-[#123C35] dark:text-[#D6A85C]">
+  {filteredProducts.length} {filteredProducts.length === 1 ? "Product" : "Products"}
+</span>
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
@@ -152,7 +153,7 @@ export default function Shop() {
               onChange={(e) => updateParam("search", e.target.value)}
               placeholder="Search products by name, brand, or keyword..."
               aria-label="Search products"
-              className="w-full rounded-xl border border-[#CFE3D8] bg-[#F3F8F5] py-2.5 pl-10 pr-4 text-sm text-[#123C35] placeholder-[#4C695E] focus:border-[#187A63] focus:outline-none dark:border-[#E9F5EF]/15 dark:bg-[#111816] dark:text-[#E9F5EF] dark:placeholder-[#A4BDB2] dark:focus:border-[#D6A85C]"
+              className="w-full rounded-2xl border border-[#CFE3D8] bg-[#F3F8F5] py-3.5 pl-11 pr-4 text-sm text-[#123C35] shadow-sm transition-all duration-300 placeholder-[#4C695E] hover:border-[#A4C9B7] focus:border-[#187A63] focus:bg-white focus:outline-none focus:ring-4 focus:ring-[#187A63]/10 dark:border-[#E9F5EF]/15 dark:bg-[#111816] dark:text-[#E9F5EF] dark:placeholder-[#A4BDB2] dark:focus:border-[#D6A85C] dark:focus:ring-[#D6A85C]/10"
             />
           </div>
 
@@ -160,8 +161,7 @@ export default function Shop() {
             type="button"
             onClick={() => setFiltersOpen((prev) => !prev)}
             aria-expanded={filtersOpen}
-            className="inline-flex items-center gap-2 rounded-xl border border-[#CFE3D8] bg-[#F3F8F5] px-4 py-2.5 text-sm font-semibold text-[#123C35] transition hover:border-[#187A63] dark:border-[#E9F5EF]/15 dark:bg-[#111816] dark:text-[#E9F5EF] dark:hover:border-[#D6A85C]"
-          >
+className="inline-flex items-center gap-2 rounded-2xl border border-[#CFE3D8] bg-white px-5 py-3.5 text-sm font-semibold text-[#123C35] shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-[#187A63] hover:shadow-md dark:border-[#E9F5EF]/15 dark:bg-[#111816] dark:text-[#E9F5EF] dark:hover:border-[#D6A85C]"          >
             <SlidersHorizontal size={16} />
             <span>Filters</span>
           </button>
@@ -170,8 +170,7 @@ export default function Shop() {
             <button
               type="button"
               onClick={clearAllFilters}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-[#D6A85C]/40 px-3.5 py-2.5 text-xs font-semibold text-[#8C6320] transition hover:bg-[#D6A85C]/15 dark:text-[#D6A85C]"
-            >
+className="inline-flex items-center gap-2 rounded-2xl border border-[#D6A85C]/50 bg-[#D6A85C]/10 px-4 py-3.5 text-xs font-bold text-[#8C6320] shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#D6A85C]/20 hover:shadow-md dark:border-[#D6A85C]/30 dark:text-[#D6A85C]"            >
               <X size={14} />
               <span>Clear Filters</span>
             </button>
