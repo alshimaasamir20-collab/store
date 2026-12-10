@@ -25,7 +25,10 @@ export default function Home() {
       try {
         setLoading(true);
         setError("");
-        const data = await getProducts({ limit: 50 }, { signal: controller.signal });
+        const data = await getProducts(
+          { limit: 50 },
+          { signal: controller.signal },
+        );
         const list = data?.products ?? data?.data ?? [];
         setProducts(Array.isArray(list) ? list : []);
       } catch (err) {
@@ -84,8 +87,8 @@ export default function Home() {
             </h1>
 
             <p className="max-w-xl text-base leading-relaxed text-[#E9F5EF]/80 sm:text-lg">
-              Discover curated products at unbeatable prices with fast delivery across Egypt,
-              transparent order tracking, and seamless checkout.
+              Discover curated products at unbeatable prices with fast delivery
+              across Egypt, transparent order tracking, and seamless checkout.
             </p>
 
             <div className="flex flex-wrap items-center gap-3 pt-2">
@@ -97,13 +100,17 @@ export default function Home() {
                 <ArrowRight size={16} />
               </Link>
 
-              <Link
-                to="/categories"
+              <button
+                onClick={() =>
+                  document.getElementById("categories")?.scrollIntoView({
+                    behavior: "smooth",
+                  })
+                }
                 className="inline-flex items-center gap-2 rounded-xl border border-[#E9F5EF]/25 bg-[#111816]/35 px-6 py-3 text-sm font-semibold text-[#E9F5EF] transition hover:border-[#D6A85C] hover:text-[#D6A85C]"
               >
                 <Layers size={16} />
                 <span>View Categories</span>
-              </Link>
+              </button>
             </div>
           </div>
 
@@ -150,7 +157,10 @@ export default function Home() {
       </section>
 
       {/* Categories Section */}
-      <section id="categories" className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+      <section
+        id="categories"
+        className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8"
+      >
         <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#187A63] dark:text-[#D6A85C]">
@@ -172,7 +182,10 @@ export default function Home() {
 
         {loading ? (
           <div className="flex items-center justify-center py-12">
-            <Loader2 size={26} className="animate-spin text-[#187A63] dark:text-[#D6A85C]" />
+            <Loader2
+              size={26}
+              className="animate-spin text-[#187A63] dark:text-[#D6A85C]"
+            />
           </div>
         ) : categories.length === 0 ? (
           <p className="rounded-2xl border border-[#CFE3D8] bg-white p-6 text-sm text-[#4C695E] dark:border-[#E9F5EF]/10 dark:bg-[#1A2924] dark:text-[#A4BDB2]">
@@ -194,7 +207,10 @@ export default function Home() {
                       className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
                     />
                   ) : (
-                    <Layers size={22} className="text-[#187A63] dark:text-[#D6A85C]" />
+                    <Layers
+                      size={22}
+                      className="text-[#187A63] dark:text-[#D6A85C]"
+                    />
                   )}
                 </div>
 
@@ -240,7 +256,10 @@ export default function Home() {
 
         {loading ? (
           <div className="flex items-center justify-center py-12">
-            <Loader2 size={26} className="animate-spin text-[#187A63] dark:text-[#D6A85C]" />
+            <Loader2
+              size={26}
+              className="animate-spin text-[#187A63] dark:text-[#D6A85C]"
+            />
           </div>
         ) : error ? (
           <div className="rounded-2xl border border-rose-400/30 bg-rose-500/10 p-6 text-sm text-rose-600 dark:text-rose-300">
@@ -311,6 +330,120 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* Newsletter */}
+<section className="mx-auto max-w-7xl px-4 pb-14 sm:px-6 lg:px-8">
+  <div
+    className="
+      rounded-[32px]
+
+      bg-gradient-to-r
+      from-[#123C35]
+      via-[#187A63]
+      to-[#123C35]
+
+      dark:from-[#0A0F0D]
+      dark:via-[#111A17]
+      dark:to-[#0A0F0D]
+
+      px-6 py-16
+      text-center
+      text-[#E9F5EF]
+      shadow-xl
+    "
+  >
+    <div className="mx-auto max-w-2xl">
+      <div className="mb-6 flex justify-center">
+        <div
+          className="
+            flex h-16 w-16 items-center justify-center
+            rounded-full
+
+            bg-white/10
+            dark:bg-[#D6A85C]/10
+
+            border border-white/10
+            dark:border-[#D6A85C]/20
+          "
+        >
+          <Sparkles
+            size={28}
+            className="text-[#D6A85C]"
+          />
+        </div>
+      </div>
+
+      <h2 className="text-3xl font-extrabold md:text-5xl">
+        Stay Updated
+      </h2>
+
+      <p className="mx-auto mt-4 max-w-xl text-base text-[#E9F5EF]/80 md:text-lg">
+        Subscribe to our newsletter and get exclusive deals,
+        product updates, and new arrivals before everyone else.
+      </p>
+
+      <form className="mx-auto mt-8 flex max-w-xl flex-col gap-3 sm:flex-row">
+        <input
+          type="email"
+          placeholder="Enter your email"
+          className="
+            flex-1
+            rounded-xl
+
+            border border-white/20
+            dark:border-[#D6A85C]/20
+
+            bg-white/10
+            dark:bg-[#0D1A16]
+
+            px-5 py-4
+
+            text-white
+
+            placeholder:text-white/60
+            dark:placeholder:text-[#A4BDB2]
+
+            outline-none
+
+            transition
+
+            focus:border-[#D6A85C]
+            focus:ring-2
+            focus:ring-[#D6A85C]/20
+          "
+        />
+
+        <button
+          type="submit"
+          className="
+            rounded-xl
+
+            bg-[#D6A85C]
+
+            px-8 py-4
+
+            font-bold
+
+            text-[#123C35]
+            dark:text-[#0B1613]
+
+            transition
+
+            hover:brightness-95
+            active:scale-[0.98]
+          "
+        >
+          Subscribe
+        </button>
+      </form>
+
+      <p className="mt-4 text-xs text-[#E9F5EF]/60">
+        No spam. Unsubscribe at any time.
+      </p>
+    </div>
+  </div>
+</section>
+      
     </div>
   );
 }
