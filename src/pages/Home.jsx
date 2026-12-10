@@ -2,10 +2,13 @@ import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import {
   ArrowRight,
+  CreditCard,
+  Headphones,
   Layers,
   Loader2,
   PackageCheck,
   Search,
+  ShieldCheck,
   ShoppingBag,
   Sparkles,
   Truck,
@@ -272,6 +275,72 @@ export default function Home() {
             ))}
           </div>
         )}
+      </section>
+
+              {/* Why Choose Koda Store */}
+      <section className="border-y border-[#CFE3D8] bg-[#123C35] py-16 dark:border-[#E9F5EF]/10 dark:bg-[#111A17]">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mb-10 text-center">
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#D6A85C]">
+              Why Koda Store
+            </p>
+
+            <h2 className="mt-2 text-3xl font-extrabold text-[#E9F5EF] md:text-4xl">
+              Shopping Made Better
+            </h2>
+
+            <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-[#E9F5EF]/70 md:text-base">
+              We make online shopping simple, secure, and convenient from
+              browsing your favorite products to receiving them at your door.
+            </p>
+          </div>
+
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              {
+                icon: Truck,
+                title: "Fast & Reliable Delivery",
+                desc: "Get your orders delivered quickly and safely across Egypt.",
+              },
+              {
+                icon: ShieldCheck,
+                title: "Secure Shopping",
+                desc: "Your account and shopping experience are protected with reliable security.",
+              },
+              {
+                icon: CreditCard,
+                title: "Flexible Payments",
+                desc: "Choose the payment method that works best for you.",
+              },
+              {
+                icon: Headphones,
+                title: "Customer Support",
+                desc: "Our team is here to help whenever you need assistance.",
+              },
+            ].map((feature) => {
+              const Icon = feature.icon;
+
+              return (
+                <div
+                  key={feature.title}
+                  className="group rounded-2xl border border-[#E9F5EF]/10 bg-[#111816]/60 p-6 transition duration-300 hover:-translate-y-1 hover:border-[#D6A85C]/40 hover:bg-[#111816]/90"
+                >
+                  <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-[#187A63]/20 text-[#D6A85C] transition duration-300 group-hover:bg-[#D6A85C] group-hover:text-[#123C35]">
+                    <Icon size={22} />
+                  </div>
+
+                  <h3 className="text-lg font-bold text-[#E9F5EF]">
+                    {feature.title}
+                  </h3>
+
+                  <p className="mt-2 text-sm leading-relaxed text-[#E9F5EF]/65">
+                    {feature.desc}
+                  </p>
+                </div>
+              );
+            })}
+          </div>
+        </div>
       </section>
 
       {/* How It Works */}
